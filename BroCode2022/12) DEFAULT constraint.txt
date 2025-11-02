@@ -1,0 +1,32 @@
+– EXAMPLE 1
+-- add constraint (rule) to column when create table for make it has default value
+CREATE TABLE products (
+    product_id INT,
+    product_name varchar(25),
+    price DECIMAL(4, 2) DEFAULT 0
+);
+
+-- add DEFAULT value to column when alter table
+ALTER TABLE products 
+ALTER price SET DEFAULT 0;
+
+INSERT INTO products (product_id, product_name)
+VALUES	(104, "straw"),
+		(105, "napkin"),
+		(106, "fork"),
+        	(107, "spoon");
+-- after above execution, using default value when one row data has been inserted without insert that particular column
+SELECT * FROM products;
+
+– EXAMPLE 2
+-- set default value by function to get current date and time
+CREATE TABLE transactions(
+        transaction_id INT,
+    	amount DECIMAL(5, 2),
+   	transaction_date DATETIME DEFAULT NOW()
+);
+SELECT * FROM transactions;
+
+INSERT INTO transactions (transaction_id, amount)
+VALUES	(1, 4.99);
+SELECT * FROM transactions;

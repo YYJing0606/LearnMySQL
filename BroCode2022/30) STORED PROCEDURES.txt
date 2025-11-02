@@ -1,0 +1,44 @@
+-- Stored procedure = is prepared SQL code that you can save
+-- 			great if there's a query that you write often
+
+----- Example 1 -----
+-- create procedure, need change delimiter from ; to $$ or // temporarily
+DELIMITER $$
+CREATE PROCEDURE get_customers()
+BEGIN
+	SELECT * FROM customers;
+END $$
+DELIMITER ;
+
+-- invoke procedure
+CALL get_customers();
+
+-- delete procedure
+DROP PROCEDURE get_customers;
+
+----- Example 2 -----
+-- procedure with 1 parameter
+DELIMITER $$
+CREATE PROCEDURE find_customer(IN id INT)  
+BEGIN  
+	SELECT *
+	FROM customers
+	WHERE customer_id = id;
+END $$
+DELIMITER ; 
+
+CALL find_customer(1);
+
+----- Example 3 -----
+-- procedure with more parameters
+DELIMITER $$
+CREATE PROCEDURE find_customer(IN f_name VARCHAR(50),
+                                                                  IN l_name VARCHAR(50))  
+BEGIN  
+	SELECT *
+	FROM customers
+	WHERE first_name = f_name AND last_name = l_name;
+END $$
+DELIMITER ;
+
+CALL find_customer("Larry", "Lobster");

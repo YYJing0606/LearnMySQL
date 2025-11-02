@@ -1,0 +1,43 @@
+-- create table and add columns
+CREATE TABLE employees (
+    employee_id int PRIMARY KEY,
+    first_name VARCHAR(50),
+    last_name VARCHAR(50), 
+    hourly_pay DECIMAL(5, 2),
+    hire_date DATE
+);
+
+-- display all columns' value
+SELECT * FROM employees;
+
+-- rename table
+RENAME TABLE employees TO workers;
+
+-- add column to table
+ALTER TABLE employees
+ADD phone_number VARCHAR(15);
+
+-- change column name
+ALTER TABLE employees
+RENAME COLUMN phone_number TO email;
+
+-- change column data type
+ALTER TABLE employees
+MODIFY COLUMN email VARCHAR(100);
+
+-- change column position AFTER particular column
+ALTER TABLE employees
+MODIFY email VARCHAR(100)
+AFTER last_name;
+
+-- change column position to first
+ALTER TABLE employees
+MODIFY email VARCHAR(100)
+FIRST;
+
+-- delete column
+ALTER TABLE employees
+DROP COLUMN email;
+
+-- delete table
+DROP TABLE employees;

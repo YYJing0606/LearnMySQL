@@ -1,0 +1,8 @@
+-- display based on last_name column's value in alphabetical
+-- ASC is ascending order; DESC is decending order
+SELECT * FROM employees
+ORDER BY last_name ASC;
+
+-- can order by more than 1 column
+SELECT * FROM transactions
+ORDER BY amount DESC, customer_id DESC;

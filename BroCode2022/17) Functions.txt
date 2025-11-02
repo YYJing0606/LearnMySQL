@@ -1,0 +1,34 @@
+-- More functions can be found here: 
+-- https://dev.mysql.com/doc/refman/8.0/en/built-in-function-reference.html
+
+-- count how many rows of data for that column
+SELECT COUNT(amount)
+FROM transactions;
+
+-- rename result column as count
+SELECT COUNT(amount) AS count
+FROM transactions;
+
+-- rename result column
+SELECT COUNT(amount) AS "today's transactions"
+FROM transactions;
+
+-- maximum value in that particular column
+SELECT MAX(amount) AS maximum
+FROM transactions;
+
+-- minimum value in that particular column
+SELECT MIN(amount) AS minimum
+FROM transactions;
+
+-- average value for that particular column
+SELECT AVG(amount) AS average
+FROM transactions;
+
+-- sum value for that particular column
+SELECT SUM(amount) AS sum
+FROM transactions;
+
+-- concatenate values from two columns
+SELECT CONCAT(first_name, “ ”, last_name) AS full_name
+FROM employees;

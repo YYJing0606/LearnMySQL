@@ -1,0 +1,13 @@
+-- one table only can have one primary key, column that is primary key is unique and not null for each row data
+– EXAMPLE 1 --
+-- add constraint (rule) to column when create table for make it become primary key
+CREATE TABLE transactions (
+    transaction_id INT PRIMARY KEY,
+    amount DECIMAL(5, 2)
+);
+
+– EXAMPLE 2 --
+-- add PRIMARY KEY constraint to column when alter table
+ALTER TABLE transactions
+ADD CONSTRAINT
+PRIMARY KEY (transaction_id);

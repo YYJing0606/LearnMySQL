@@ -1,0 +1,26 @@
+-- ON DELETE SET NULL = When a FK is deleted, replace FK with NULL
+-- ON DELETE CASCADE =  When a FK is deleted, delete row
+
+-- using when create table
+CREATE TABLE transactions (
+    transaction_id INT PRIMARY KEY,
+    amount DECIMAL(5, 2),
+    customer_id INT,
+    order_date DATE,
+    FOREIGN KEY (customer_id) REFERENCES customers(customer_id)
+    ON DELETE SET NULL
+);
+
+-- unable delete primary key value that is a foreign key in another table
+-- unless using ON DELETE SET NULL or ON DELETE CASCADE
+-- foreign key become null after delete primary key value that is a foreign key in another table
+ALTER TABLE transactions
+ADD CONSTRAINT fk_customer_id 
+FOREIGN KEY (customer_id) REFERENCES customers(customer_id) 
+ON DELETE SET NULL;
+
+-- one row data also deleted after delete primary key value that is a foreign key in another table
+ALTER TABLE transactions 
+ADD CONSTRAINT fk_customer_id 
+FOREIGN KEY (customer_id) REFERENCES customers(customer_id) 
+ON DELETE CASCADE;

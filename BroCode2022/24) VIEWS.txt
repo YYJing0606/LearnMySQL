@@ -1,0 +1,18 @@
+-- Views
+-- a virtual table based on the result-set of an SQL statement
+-- The fields in a view are fields from one or more real tables in the database
+-- They're not real tables, but can be interacted with as if they were
+
+-- view refer to one or more existing tables, if original table update, view also update
+CREATE VIEW employee_attendance AS
+SELECT first_name, last_name
+FROM employees;
+
+SELECT * FROM employee_attendance;
+
+-- delete view
+DROP VIEW employee_attendance
+
+CREATE VIEW customer_emails AS
+SELECT email
+FROM customers;

@@ -1,0 +1,9 @@
+-- AUTO_INCREMENT keyword used to automatically create a sequence of a column when inserting data. Applied to column set as ‘key’
+CREATE TABLE transactions (
+    transaction_id INT PRIMARY KEY AUTO_INCREMENT,
+    amount DECIMAL(5, 2)
+);
+
+-- AUTO_INCREMENT default is beginning with 1, can set it begin with other number
+ALTER TABLE transactions 
+AUTO_INCREMENT = 1000;

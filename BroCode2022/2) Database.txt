@@ -1,0 +1,18 @@
+-- comments
+-- create database
+CREATE DATABASE myDB;
+
+-- using particular database
+USE myDB;
+
+-- delete database
+DROP DATABASE myDB;
+
+-- enable read only mode
+ALTER DATABASE myDB READ ONLY = 1;
+
+-- disable read only mode
+ALTER DATABASE myDB READ ONLY = 0;
+
+-- enable encryption
+ALTER DATABASE myDB ENCRYPTION = 'Y';

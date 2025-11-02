@@ -1,0 +1,8 @@
+-- set transactions not save automatically (need manual save it), default is ON
+SET AUTOCOMMIT = OFF
+
+-- create save point
+COMMIT;
+
+-- return to save point
+ROLLBACK;

@@ -1,0 +1,26 @@
+-- LIMIT clause is used to limit the number of records
+-- Useful if you're working with a lot of data
+-- Can be used to display a large data on pages (pagination)
+
+-- only display one row results
+SELECT * FROM customers
+LIMIT 1;
+
+SELECT * FROM customers
+LIMIT 2;
+
+SELECT * FROM customers
+LIMIT 3;
+
+SELECT * FROM customers
+ORDER BY last_name DESC
+LIMIT 3;
+
+SELECT * FROM customers
+ORDER BY last_name ASC
+LIMIT 3;
+
+-- "1" is offset, which means set limit to 3 records after the first
+-- e.g. 0, 1, 2, 3; offset 1 result; only display 1, 2, 3; 0 had been offset
+SELECT * FROM customers
+LIMIT 1, 3;

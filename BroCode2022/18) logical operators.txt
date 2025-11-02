@@ -1,0 +1,25 @@
+-- AND
+SELECT * FROM employees
+WHERE hire_date  > '2023-01-05' AND job = “cook”;
+
+-- OR
+SELECT * FROM employees
+WHERE job = 'Cook' OR job = 'Cashier';
+
+-- NOT
+SELECT * FROM employees
+WHERE NOT job = 'Manager';
+
+-- combine logical operation
+SELECT * FROM employees
+WHERE NOT job = 'Manager' AND NOT job = 'Asst. Manager';
+
+-- BETWEEN, e.g.: from this to that date
+SELECT *
+FROM employees
+WHERE hire_date BETWEEN '2023-01-04' AND '2023-01-07';
+
+-- IN, below show job equals to cook, cashier, janitor
+SELECT * 
+FROM employees
+WHERE job IN ("cook", "cashier", "janitor");

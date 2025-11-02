@@ -1,0 +1,36 @@
+-- INDEX (BTree data structure)
+-- Indexes are used to find values within a specific column more quickly
+-- MySQL normally searches sequentially through a column
+-- The longer the column, the more expensive the operation is
+-- In INDEX, UPDATE takes more time, SELECT takes less time
+
+-- display indexes from table
+SHOW INDEXES FROM customers;
+
+-- Single column index
+CREATE INDEX last_name_idx
+ON customers (last_name);
+
+-- utilize last_name_idx
+SELECT * FROM customers
+WHERE last_name = "Puff";
+
+-- Multi column index -- list columns in order, from left to right
+CREATE INDEX last_name_first_name_idx
+ON customers (last_name, first_name);
+
+-- delete index
+ALTER TABLE customers
+DROP INDEX last_name
+
+-- utilize last_name_first_name_idx
+SELECT * FROM customers
+WHERE last_name = "Puff";
+
+-- utilize last_name_first_name_idx
+SELECT * FROM customers
+WHERE last_name = "Puff" AND first_name = "Poppy";
+
+-- not utilize last_name_first_name_idx
+SELECT * FROM customers
+WHERE first_name = "Poppy";

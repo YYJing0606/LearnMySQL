@@ -1,0 +1,28 @@
+-- wild card characters % _
+-- used to substitute one or more characters in a string
+-- % = any amount of random characters
+-- _ = one single random character
+
+-- display first_name that begin with "s"
+SELECT * FROM employees
+WHERE first_name LIKE "s%";
+
+-- display first_name that end with "r"
+SELECT * FROM employees
+WHERE last_name LIKE "%r";
+
+-- display hire_date that begin with "2023'
+SELECT * FROM employees
+WHERE hire_date LIKE "2023%";
+
+-- display job that end with "ook" but before "ook" only 1 character
+SELECT * FROM employees
+WHERE job LIKE "_ook";
+
+-- display hire_date that middle has "-01-" but before and after only 2 characters
+SELECT * FROM employees
+WHERE hire_date LIKE "____-01-__";
+
+-- display job that middle has "a" but before "a" only 1 character and after can have many
+SELECT * FROM employees
+WHERE job LIKE "_a%";

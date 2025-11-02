@@ -1,0 +1,21 @@
+-- UNION combines the results of two or more SELECT statements
+-- data will be combined if both tables' columns that had been selected are same name
+-- using UNION need ensure number of both tables' columns that had been selected are same number, otherwise error
+
+-- NO DUPLICATES
+SELECT * FROM income
+UNION
+SELECT * FROM expenses;
+
+SELECT first_name, last_name FROM employees
+UNION
+SELECT first_name, last_name FROM customers;
+
+-- DUPLICATES OK
+SELECT * FROM income
+UNION ALL
+SELECT * FROM expenses;
+
+SELECT first_name, last_name FROM employees
+UNION ALL
+SELECT first_name, last_name FROM customers;
